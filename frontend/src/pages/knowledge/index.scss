@@ -1,0 +1,52 @@
+.knowledge-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f7fbf7 0%, #eef6ef 100%);
+  overflow-x: hidden;
+}
+.knowledge-content { padding: 32px 32px 120px; }
+
+.upload-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #fff; border: 4px dashed #5aad6a; border-radius: 28px;
+  padding: 48px 32px; margin-bottom: 40px;
+  .upload-icon { font-size: 56px; color: #3f8f50; margin-bottom: 12px; }
+  .upload-text { font-size: 30px; font-weight: 900; margin-bottom: 8px; }
+  .upload-hint { font-size: 24px; color: #6b8473; }
+}
+
+.section-title { display: block; font-size: 30px; font-weight: 900; margin-bottom: 20px; }
+.empty-list {
+  background: #fff; border-radius: 28px; padding: 48px 32px; text-align: center;
+  border: 4px solid #d7eadb; border-bottom-width: 10px;
+  .empty-text { font-size: 26px; color: #6b8473; }
+}
+.doc-list {
+  background: #fff; border-radius: 28px; overflow: hidden;
+  border: 4px solid #d7eadb; border-bottom-width: 10px;
+}
+.doc-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 28px 32px; border-bottom: 2px solid #e7f2ea;
+  &:last-child { border-bottom: none; }
+}
+.doc-main { flex: 1; min-width: 0; margin-right: 16px; }
+.doc-name { display: block; font-size: 28px; font-weight: 900; margin-bottom: 10px; }
+.doc-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.doc-status {
+  font-size: 22px; font-weight: 800; padding: 4px 16px; border-radius: 999px;
+  &.doc-status-processing { color: #b47a00; background: #fff6d9; }
+  &.doc-status-ready { color: #163b1f; background: #e8f7eb; }
+  &.doc-status-failed { color: #b42323; background: #ffe8e8; }
+}
+.doc-meta { font-size: 24px; color: #6b8473; }
+.doc-meta-error { color: #b42323; }
+.doc-actions { display: flex; align-items: center; gap: 12px; }
+.quiz-btn {
+  padding: 12px 24px; border-radius: 20px; background: #5aad6a;
+  box-shadow: 0 6px 0 #3f8f50; font-size: 24px; font-weight: 900; color: #fff;
+  &.is-loading { opacity: 0.7; }
+}
+.delete-btn {
+  padding: 12px 20px; border-radius: 20px; background: #fff;
+  border: 4px solid #d7eadb; border-bottom-width: 8px; font-size: 24px; color: #6b8473; font-weight: 800;
+}

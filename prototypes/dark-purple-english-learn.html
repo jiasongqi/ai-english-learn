@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 英语闯关 · 暗紫配色原型</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0d1a;
+      --bg2: #15152b;
+      --bg3: #1c1c3a;
+      --bg4: #242450;
+      --border: rgba(255,255,255,.07);
+      --text: #fff;
+      --t2: #8a8aaa;
+      --t3: #505070;
+      --accent: #6c5ce7;
+      --accent2: #a78bfa;
+      --gold: #ffd93d;
+      --coral: #ff6b6b;
+      --green: #00d2a0;
+      --sky: #48dbfb;
+      --grad: linear-gradient(135deg, #6c5ce7, #8b5cf6);
+      --glow: 0 0 30px rgba(108,92,231,.25);
+      --font: Inter, "Noto Sans SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      color: var(--text);
+      min-height: 100vh;
+      background: #030308;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 40%, rgba(108,92,231,.12), transparent 70%),
+        radial-gradient(ellipse 80% 40% at 80% 90%, rgba(255,107,107,.06), transparent 70%);
+      pointer-events: none;
+    }
+    .stage { position: relative; z-index: 1; padding: 28px 20px 48px; max-width: 1280px; margin: 0 auto; }
+    .hero { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; margin-bottom: 22px; }
+    .hero h1 { font-size: 28px; letter-spacing: -.03em; }
+    .hero p { margin-top: 8px; color: var(--t2); font-size: 14px; line-height: 1.7; max-width: 640px; }
+    .swatches { display: flex; gap: 8px; }
+    .swatch { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--border); }
+    .phones { display: grid; grid-template-columns: repeat(4, minmax(240px, 1fr)); gap: 18px; }
+    @media (max-width: 1100px) { .phones { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .phones { grid-template-columns: 1fr; } }
+
+    .phone {
+      background: linear-gradient(180deg, #1c1c3a, #12122a);
+      border: 1px solid var(--border);
+      border-radius: 36px;
+      padding: 10px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.45);
+    }
+    .screen {
+      min-height: 740px;
+      border-radius: 28px;
+      background: var(--bg);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .notch {
+      height: 24px; display: flex; align-items: center; justify-content: center;
+      color: var(--t3); font-size: 11px; font-weight: 700; letter-spacing: .08em;
+    }
+    .body { padding: 8px 14px 74px; flex: 1; }
+    .tabbar {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      height: 58px; display: grid; grid-template-columns: 1fr 1fr;
+      background: rgba(13,13,26,.92); border-top: 1px solid var(--border);
+    }
+    .tabbar span {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; font-size: 11px; color: var(--t3); font-weight: 600;
+    }
+    .tabbar span.on { color: var(--accent2); }
+
+    .hello { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .user { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--coral));
+      display: grid; place-items: center; font-size: 16px;
+    }
+    .xp {
+      background: rgba(255,217,61,.12); color: var(--gold);
+      border: 1px solid rgba(255,217,61,.25);
+      border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800;
+    }
+    .title { font-size: 24px; font-weight: 800; letter-spacing: -.04em; line-height: 1.2; }
+    .title em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent2), var(--sky));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .sub { color: var(--t2); font-size: 12px; margin: 6px 0 14px; }
+
+    .cefr, .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .cefr b, .chip {
+      border-radius: 999px; padding: 6px 10px; font-size: 11px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--bg2); color: var(--t2);
+    }
+    .cefr b.on, .chip.on {
+      background: rgba(108,92,231,.22); color: var(--accent2);
+      border-color: rgba(108,92,231,.45); box-shadow: var(--glow);
+    }
+
+    .hero-card {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, rgba(108,92,231,.25), rgba(255,107,107,.16), rgba(255,217,61,.08));
+      border: 1.5px solid rgba(108,92,231,.35);
+      border-radius: 20px; padding: 14px; margin-bottom: 12px;
+    }
+    .orb {
+      position: absolute; width: 90px; height: 90px; border-radius: 50%; filter: blur(28px); opacity: .35;
+      right: -12px; top: -18px; background: var(--accent);
+    }
+    textarea {
+      width: 100%; min-height: 64px; resize: none; border: 0; outline: 0;
+      background: transparent; color: #fff; font: inherit;
+    }
+    .btn {
+      width: 100%; height: 42px; border: 0; border-radius: 14px; color: #fff; font-weight: 800;
+      background: var(--grad); box-shadow: var(--glow);
+    }
+    .hist { display: grid; gap: 8px; }
+    .hist-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px;
+    }
+    .hist-item small { color: var(--t3); }
+
+    .q-meta { display: flex; justify-content: space-between; color: var(--t2); font-size: 12px; font-weight: 700; }
+    .bar { height: 8px; background: var(--bg3); border-radius: 99px; margin: 8px 0 14px; overflow: hidden; }
+    .bar i { display: block; width: 40%; height: 100%; background: var(--grad); }
+    .stem { font-size: 17px; font-weight: 800; line-height: 1.4; margin-bottom: 12px; }
+    .opt {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; margin-bottom: 8px; font-weight: 700;
+    }
+    .opt.ok { border-color: var(--green); background: rgba(0,210,160,.12); color: var(--green); }
+    .opt.bad { border-color: var(--coral); background: rgba(255,107,107,.1); color: var(--coral); }
+    .explain {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; font-size: 12px; color: var(--t2); line-height: 1.65;
+    }
+
+    .ring {
+      width: 84px; height: 84px; border-radius: 50%; flex-shrink: 0;
+      background: conic-gradient(#00d2a0 0 80%, #242450 80% 100%);
+      display: grid; place-items: center;
+    }
+    .ring span {
+      width: 62px; height: 62px; border-radius: 50%; background: var(--bg2);
+      display: grid; place-items: center; font-weight: 800; color: var(--green);
+    }
+    .row { display: flex; gap: 12px; align-items: center; }
+    .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+    .tag { font-size: 11px; font-weight: 800; border-radius: 999px; padding: 4px 8px; }
+    .tag.g { background: rgba(0,210,160,.14); color: var(--green); }
+    .tag.r { background: rgba(255,107,107,.14); color: var(--coral); }
+
+    .stat { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .stat div { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 10px; text-align: center; }
+    .stat b { display: block; font-size: 18px; color: var(--accent2); }
+    .stat small { color: var(--t3); }
+    .entry {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; margin-top: 8px; font-weight: 700;
+    }
+    .note { margin-top: 18px; font-size: 12px; color: var(--t3); line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="hero">
+      <div>
+        <h1>AI 英语闯关 · 暗紫原型</h1>
+        <p>配色参考 english_coach_agent：深底 #0D0D1A，主色 #6C5CE7 / #A78BFA，经验金色 #FFD93D，正确 #00D2A0。这是预览稿，还没有改小程序源码。</p>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#0d0d1a"></div>
+        <div class="swatch" style="background:#15152b"></div>
+        <div class="swatch" style="background:#6c5ce7"></div>
+        <div class="swatch" style="background:#a78bfa"></div>
+        <div class="swatch" style="background:#ffd93d"></div>
+        <div class="swatch" style="background:#00d2a0"></div>
+      </div>
+    </div>
+
+    <div class="phones">
+      <article class="phone">
+        <div class="screen">
+          <div class="notch">HOME</div>
+          <div class="body">
+            <div class="hello">
+              <div class="user"><div class="avatar">E</div>Hello, <em>Learner</em></div>
+              <div class="xp">⭐ 128 XP</div>
+            </div>
+            <div class="title">今天练什么<em>英语</em>？</div>
+            <div class="sub">先选 CEFR 等级，再点主题</div>
+            <div class="cefr"><b>A1</b><b>A2</b><b class="on">B1</b><b>B2</b><b>C1</b><b>C2</b></div>
+            <div class="chips">
+              <span class="chip on">四级词汇</span><span class="chip">六级词汇</span>
+              <span class="chip">日常口语</span><span class="chip">时态语法</span>
+            </div>
+            <div class="hero-card">
+              <div class="orb"></div>
+              <div class="sub" style="margin:0 0 6px;color:#c4b5fd">自定义学习内容</div>
+              <textarea>过去完成时的用法</textarea>
+              <button class="btn">开始英语闯关</button>
+            </div>
+            <div class="hist">
+              <div class="hist-item"><div>四级高频词<br><small>正确率 80% · 5 题</small></div><span>›</span></div>
+            </div>
+          </div>
+          <div class="tabbar"><span class="on">🏠 闯关</span><span>👤 我的</span></div>
+        </div>
+      </article>
+
+      <article class="phone">
+        <div class="screen">
+          <div class="notch">QUIZ</div>
+          <div class="body">
+            <div class="q-meta"><span>第 2 / 5 题</span><span>答对 1</span></div>
+            <div class="bar"><i></i></div>
+            <div class="stem">Choose the word that best completes the sentence: The team should ___ the plan.</div>
+            <div class="opt">A. produce</div>
+            <div class="opt ok">B. abandon ✓</div>
+            <div class="opt">C. ignore</div>
+            <div class="explain">abandon 表示「放弃」。例句：Don't abandon hope. 不要放弃希望。</div>
+          </div>
+          <div class="tabbar"><span class="on">🏠 闯关</span><span>👤 我的</span></div>
+        </div>
+      </article>
+
+      <article class="phone">
+        <div class="screen">
+          <div class="notch">REPORT</div>
+          <div class="body">
+            <div class="title">表现优秀</div>
+            <div class="sub">先看结果，再看错因</div>
+            <div class="chips"><span class="tag g">✅ 答对 4</span><span class="tag r">❌ 答错 1</span></div>
+            <div class="card row">
+              <div class="ring"><span>80%</span></div>
+              <div><b>掌握度</b><div class="sub" style="margin:4px 0 0">词汇搭配已稳住，介词还要补。</div></div>
+            </div>
+            <div class="card">
+              <b>最该补的点</b>
+              <div class="explain" style="margin-top:8px;border:0;padding:0;background:none">1. despite / in spite of<br>2. 现在完成时与过去时</div>
+            </div>
+            <button class="btn">生成海报</button>
+          </div>
+          <div class="tabbar"><span class="on">🏠 闯关</span><span>👤 我的</span></div>
+        </div>
+      </article>
+
+      <article class="phone">
+        <div class="screen">
+          <div class="notch">ME</div>
+          <div class="body">
+            <div style="text-align:center;padding:12px 0 16px">
+              <div class="avatar" style="width:68px;height:68px;margin:0 auto 8px;font-size:24px">E</div>
+              <b>Learner</b>
+              <div class="sub">每天闯关一点点</div>
+            </div>
+            <div class="stat">
+              <div><b>12</b><small>闯关</small></div>
+              <div><b>41</b><small>答对</small></div>
+              <div><b>78%</b><small>正确率</small></div>
+            </div>
+            <div class="entry">📕 我的错题本 <span>›</span></div>
+            <div class="entry">📚 我的知识库 <span>›</span></div>
+            <div class="entry">四级高频词 <small style="color:var(--t3);font-weight:500">80%</small></div>
+          </div>
+          <div class="tabbar"><span>🏠 闯关</span><span class="on">👤 我的</span></div>
+        </div>
+      </article>
+    </div>
+
+    <p class="note">
+      参考来源：C:\AI-Agent\english_coach_agent 的暗紫主题（variables.css / HomePage）。
+      这就是你之前说的暗紫色风格。如果选定这一套，我再把小程序从蓝色改成暗紫。
+    </p>
+  </div>
+</body>
+</html>

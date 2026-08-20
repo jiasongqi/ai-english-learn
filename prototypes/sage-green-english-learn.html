@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 英语闯关 · 青荷绿 × 游戏化原型</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Noto+Sans+SC:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4faf5;
+      --paper: #ffffff;
+      --ink: #1b2e22;
+      --muted: #6b8473;
+      --line: #d7eadb;
+      --sage: #5aad6a;
+      --sage-deep: #3f8f50;
+      --sage-ink: #163b1f;
+      --sage-soft: #e8f7eb;
+      --gold: #f4b942;
+      --gold-deep: #d49212;
+      --heart: #ff4b4b;
+      --font: "Nunito", "Noto Sans SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at 8% 0, rgba(90,173,106,.18), transparent 28%),
+        #eef6ef;
+      color: var(--ink);
+    }
+    .stage { max-width: 1280px; margin: 0 auto; padding: 28px 20px 48px; }
+    .hero { margin-bottom: 22px; }
+    .hero h1 { font-size: 30px; font-weight: 900; letter-spacing: -.04em; }
+    .hero p { margin-top: 8px; color: var(--muted); max-width: 720px; line-height: 1.65; }
+    .phones { display: grid; grid-template-columns: repeat(4, minmax(240px, 1fr)); gap: 16px; }
+    @media (max-width: 1100px) { .phones { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .phones { grid-template-columns: 1fr; } }
+
+    .phone { background: #1b2e22; border-radius: 36px; padding: 10px; }
+    .screen {
+      min-height: 760px; background: var(--bg); border-radius: 28px;
+      overflow: hidden; position: relative; display: flex; flex-direction: column;
+    }
+    .notch { height: 22px; display: grid; place-items: center; font-size: 10px; font-weight: 900; color: var(--muted); letter-spacing: .12em; }
+    .body { padding: 6px 14px 72px; flex: 1; }
+    .tabbar {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 58px;
+      display: grid; grid-template-columns: 1fr 1fr; background: #fff;
+      border-top: 2px solid var(--line);
+    }
+    .tabbar span { display: grid; place-items: center; font-size: 11px; font-weight: 900; color: var(--muted); }
+    .tabbar span.on { color: var(--sage-deep); }
+
+    .hud { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .pill {
+      display: flex; align-items: center; gap: 6px;
+      background: #fff; border: 2px solid var(--line); border-bottom-width: 4px;
+      border-radius: 16px; padding: 6px 10px; font-weight: 900; font-size: 13px;
+    }
+    .pill.gold { background: #fff6d9; border-color: #f1d48a; color: #b47a00; }
+    .pill.heart { background: #ffe8e8; border-color: #ffc4c4; color: var(--heart); }
+    .mascot {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #8ed49a, var(--sage));
+      border: 3px solid var(--sage-deep); display: grid; place-items: center;
+      font-size: 26px; box-shadow: 0 6px 0 var(--sage-deep);
+    }
+    .h1 { font-size: 26px; font-weight: 900; letter-spacing: -.04em; line-height: 1.15; margin: 8px 0 6px; }
+    .sub { color: var(--muted); font-size: 12px; font-weight: 800; margin-bottom: 12px; }
+
+    .cefr, .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .cefr b, .chip {
+      background: #fff; border: 2px solid var(--line); border-bottom-width: 4px;
+      border-radius: 16px; padding: 7px 11px; font-size: 12px; font-weight: 900;
+    }
+    .cefr b.on, .chip.on {
+      background: var(--sage-soft); border-color: var(--sage-deep); color: var(--sage-ink);
+    }
+
+    .card {
+      background: #fff; border: 2px solid var(--line); border-bottom-width: 5px;
+      border-radius: 22px; padding: 12px; margin-bottom: 12px;
+    }
+    textarea { width: 100%; min-height: 56px; border: 0; outline: 0; resize: none; font: inherit; font-weight: 800; color: var(--ink); }
+    .btn {
+      width: 100%; height: 48px; border: 0; border-radius: 16px;
+      background: var(--sage); color: #fff; font-weight: 900; font-size: 15px;
+      letter-spacing: .04em; text-transform: uppercase;
+      box-shadow: 0 6px 0 var(--sage-deep);
+    }
+    .btn.gold { background: var(--gold); color: #5a3b00; box-shadow: 0 6px 0 var(--gold-deep); }
+
+    .path { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 6px 0 4px; }
+    .node {
+      width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 22px; font-weight: 900; color: #fff;
+      background: var(--sage); box-shadow: 0 6px 0 var(--sage-deep);
+    }
+    .node.lock { background: #cfe3d4; color: #6b8473; box-shadow: 0 6px 0 #a9c5b1; }
+    .node.now { transform: scale(1.08); }
+    .wire { width: 8px; height: 18px; background: #cfe3d4; border-radius: 8px; }
+
+    .quest { display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 13px; }
+    .mini { height: 10px; background: #e7f2ea; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .mini i { display: block; width: 60%; height: 100%; background: var(--sage); }
+
+    .q-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 900; color: var(--muted); }
+    .bar { height: 14px; background: #e7f2ea; border: 2px solid var(--line); border-radius: 99px; overflow: hidden; margin: 8px 0 12px; }
+    .bar i { display: block; width: 40%; height: 100%; background: var(--sage); }
+    .stem { font-size: 18px; font-weight: 900; line-height: 1.35; margin-bottom: 12px; }
+    .opt {
+      background: #fff; border: 2px solid var(--line); border-bottom-width: 4px;
+      border-radius: 16px; padding: 12px; margin-bottom: 8px; font-weight: 900;
+    }
+    .opt.ok { background: var(--sage-soft); border-color: var(--sage-deep); color: var(--sage-ink); }
+    .opt.bad { background: #ffe8e8; border-color: #e07070; color: #b42323; }
+    .explain { font-size: 13px; font-weight: 800; color: var(--muted); line-height: 1.55; }
+
+    .pop {
+      text-align: center; background: #fff; border: 3px solid var(--sage-deep);
+      border-radius: 24px; padding: 16px; box-shadow: 0 8px 0 var(--sage-deep); margin-bottom: 12px;
+    }
+    .pop .big { font-size: 34px; font-weight: 900; color: var(--sage-deep); }
+    .gain { display: flex; gap: 8px; }
+    .gain div {
+      flex: 1; text-align: center; background: #fff6d9; border: 2px solid #f1d48a; border-bottom-width: 4px;
+      border-radius: 16px; padding: 10px; font-weight: 900;
+    }
+
+    .stat { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .stat div {
+      background: #fff; border: 2px solid var(--line); border-bottom-width: 4px;
+      border-radius: 16px; padding: 10px 4px; text-align: center;
+    }
+    .stat b { display: block; font-size: 18px; }
+    .entry {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #fff; border: 2px solid var(--line); border-bottom-width: 4px;
+      border-radius: 16px; padding: 12px; margin-top: 8px; font-weight: 900;
+    }
+    .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
+    .week i {
+      height: 28px; border-radius: 8px; background: var(--sage-soft); border: 2px solid var(--sage);
+      display: grid; place-items: center; font-size: 10px; font-weight: 900; color: var(--sage-ink);
+    }
+    .week i.off { background: #fff; border-color: var(--line); color: var(--muted); }
+    .note { margin-top: 16px; font-size: 12px; color: var(--muted); line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="hero">
+      <h1>青荷绿 × 青柠闯关</h1>
+      <p>还是 Sage 绿（#5AAD6A），但加上 Duolingo 那套：厚按钮、连胜火焰、爱心、关卡路径、每日任务。这是更新后的原型，还没改小程序源码。</p>
+    </div>
+
+    <div class="phones">
+      <article class="phone"><div class="screen">
+        <div class="notch">HOME</div>
+        <div class="body">
+          <div class="hud">
+            <div class="pill gold">🔥 7 天连胜</div>
+            <div class="pill">⭐ 128 XP</div>
+            <div class="pill heart">❤ 5</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+            <div class="mascot">🦉</div>
+            <div>
+              <div class="h1" style="margin:0;font-size:22px">继续闯关！</div>
+              <div class="sub" style="margin:0">今天再拿 20 XP 就能保连胜</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="quest"><span>每日任务</span><span>3 / 5 题</span></div>
+            <div class="mini"><i></i></div>
+          </div>
+          <div class="chips">
+            <span class="chip on">四级词汇</span><span class="chip">口语</span><span class="chip">语法</span>
+          </div>
+          <div class="path">
+            <div class="node">1</div><div class="wire"></div>
+            <div class="node now">2</div><div class="wire"></div>
+            <div class="node lock">3</div>
+          </div>
+          <button class="btn">开始第 2 关</button>
+        </div>
+        <div class="tabbar"><span class="on">闯关</span><span>我的</span></div>
+      </div></article>
+
+      <article class="phone"><div class="screen">
+        <div class="notch">QUIZ</div>
+        <div class="body">
+          <div class="hud">
+            <div class="pill">2 / 5</div>
+            <div class="pill gold">+2 XP</div>
+            <div class="pill heart">❤ 4</div>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="stem">The team should ___ the old plan before starting over.</div>
+          <div class="opt">A. produce</div>
+          <div class="opt ok">B. abandon ✓</div>
+          <div class="opt bad">C. ignore</div>
+          <div class="card explain">答对啦！abandon = 放弃。Don't abandon hope.</div>
+          <button class="btn">继续</button>
+        </div>
+        <div class="tabbar"><span class="on">闯关</span><span>我的</span></div>
+      </div></article>
+
+      <article class="phone"><div class="screen">
+        <div class="notch">WIN</div>
+        <div class="body">
+          <div class="pop">
+            <div style="font-size:40px">🎉</div>
+            <div class="big">通关！</div>
+            <div class="sub">连胜保持到第 7 天</div>
+          </div>
+          <div class="gain">
+            <div>⭐<br>+18 XP</div>
+            <div>🔥<br>7 天</div>
+            <div>💎<br>80%</div>
+          </div>
+          <div class="card" style="margin-top:12px">
+            <b>最该补</b>
+            <div class="explain" style="margin-top:6px">despite / 现在完成时</div>
+          </div>
+          <button class="btn">再来一关</button>
+          <div style="height:8px"></div>
+          <button class="btn gold">生成海报</button>
+        </div>
+        <div class="tabbar"><span class="on">闯关</span><span>我的</span></div>
+      </div></article>
+
+      <article class="phone"><div class="screen">
+        <div class="notch">ME</div>
+        <div class="body">
+          <div style="text-align:center;padding:6px 0 10px">
+            <div class="mascot" style="margin:0 auto 8px">🦉</div>
+            <b>Learner</b>
+            <div class="sub">青铜段位 · 本周第 12 名</div>
+          </div>
+          <div class="stat">
+            <div><b>🔥7</b>连胜</div>
+            <div><b>128</b>XP</div>
+            <div><b>78%</b>正确</div>
+          </div>
+          <div class="card">
+            <div class="quest">本周打卡</div>
+            <div class="week">
+              <i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i class="off">六</i><i class="off">日</i>
+            </div>
+          </div>
+          <div class="entry">📕 错题本</div>
+          <div class="entry">📚 知识库</div>
+        </div>
+        <div class="tabbar"><span>闯关</span><span class="on">我的</span></div>
+      </div></article>
+    </div>
+
+    <p class="note">配色仍是青荷绿，交互语言改成了厚按钮 / 连胜 / 爱心 / 关卡路径。如果这版可以，下一步再落到小程序。</p>
+  </div>
+</body>
+</html>

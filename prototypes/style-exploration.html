@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>英语闯关 · 5 种业内风格探索</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Fredoka:wght@500;600;700&family=Instrument+Sans:wght@500;600;700&family=Nunito:wght@700;800;900&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --page: #111;
+      --ink: #f6f3ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Instrument Sans", "Noto Sans SC", sans-serif;
+      background: var(--page);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1360px; margin: 0 auto; padding: 28px 20px 56px; }
+    .kicker { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; opacity: .55; }
+    h1 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -.04em; margin: 8px 0 10px; }
+    .lead { max-width: 720px; opacity: .72; line-height: 1.7; font-size: 15px; }
+
+    .picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 10px; }
+    .picker button {
+      border: 1px solid rgba(255,255,255,.14);
+      background: transparent; color: inherit;
+      padding: 10px 14px; border-radius: 999px; cursor: pointer;
+      font: inherit; font-weight: 700; font-size: 13px;
+    }
+    .picker button.on { background: #fff; color: #111; }
+    .why { min-height: 48px; opacity: .7; font-size: 13px; line-height: 1.6; margin-bottom: 18px; }
+
+    .phones { display: grid; grid-template-columns: repeat(4, minmax(230px, 1fr)); gap: 16px; }
+    @media (max-width: 1100px) { .phones { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .phones { grid-template-columns: 1fr; } }
+
+    .device {
+      border-radius: 34px; padding: 10px;
+      background: #1a1a1a; border: 1px solid rgba(255,255,255,.08);
+    }
+    .screen {
+      --bg: #fff; --card: #fff; --text: #111; --muted: #667; --line: #e6e6e6;
+      --accent: #111; --accent-ink: #fff; --soft: #f4f4f4;
+      min-height: 700px; border-radius: 26px; overflow: hidden; position: relative;
+      background: var(--bg); color: var(--text); font-family: var(--app-font, inherit);
+      display: flex; flex-direction: column;
+    }
+    .notch { height: 22px; display: flex; align-items: center; justify-content: center; font-size: 10px; letter-spacing: .12em; color: var(--muted); font-weight: 800; }
+    .body { padding: 8px 14px 68px; flex: 1; }
+    .nav {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 56px;
+      display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+    }
+    .nav span { display: grid; place-items: center; font-size: 11px; font-weight: 800; color: var(--muted); }
+    .nav span.on { color: var(--accent); }
+
+    .row { display: flex; justify-content: space-between; align-items: center; }
+    .avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; background: var(--accent); color: var(--accent-ink); }
+    .xp { font-size: 12px; font-weight: 800; padding: 5px 9px; border-radius: 999px; background: var(--soft); }
+    .h1 { font-size: 24px; font-weight: 900; letter-spacing: -.04em; line-height: 1.15; margin: 12px 0 6px; }
+    .sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip, .cefr b {
+      font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 999px;
+      background: var(--soft); color: var(--text);
+    }
+    .chip.on, .cefr b.on { background: var(--accent); color: var(--accent-ink); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px; margin-bottom: 10px; }
+    textarea { width: 100%; min-height: 58px; border: 0; outline: 0; resize: none; background: transparent; color: inherit; font: inherit; }
+    .btn {
+      width: 100%; height: 44px; border: 0; border-radius: 14px; cursor: default;
+      background: var(--accent); color: var(--accent-ink); font-weight: 900;
+    }
+    .item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13px; font-weight: 800; }
+    .item small { color: var(--muted); font-weight: 600; }
+    .bar { height: 8px; background: var(--soft); border-radius: 99px; overflow: hidden; margin: 8px 0 12px; }
+    .bar i { display: block; width: 40%; height: 100%; background: var(--accent); }
+    .stem { font-size: 16px; font-weight: 800; line-height: 1.4; margin-bottom: 10px; }
+    .opt { padding: 11px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 7px; font-weight: 800; font-size: 13px; }
+    .opt.ok { background: var(--soft); border-color: var(--accent); }
+    .meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--muted); }
+    .ring { width: 78px; height: 78px; border-radius: 50%; background: conic-gradient(var(--accent) 0 80%, var(--soft) 80% 100%); display: grid; place-items: center; flex-shrink: 0; }
+    .ring span { width: 58px; height: 58px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font-weight: 900; }
+    .flex { display: flex; gap: 10px; align-items: center; }
+    .stat { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .stat div { text-align: center; background: var(--soft); border-radius: 12px; padding: 10px 4px; }
+    .stat b { display: block; font-size: 16px; }
+    .center { text-align: center; padding: 8px 0 12px; }
+
+    /* 1 Duo lime */
+    [data-theme="duo"] .screen {
+      --bg: #fff; --card: #fff; --text: #1b1b3a; --muted: #6b7280; --line: #e5e7eb;
+      --accent: #58cc02; --accent-ink: #163a00; --soft: #eefbe4;
+      --app-font: "Nunito", "Noto Sans SC", sans-serif;
+    }
+    [data-theme="duo"] .btn {
+      box-shadow: 0 5px 0 #46a302; border-radius: 16px; text-transform: uppercase; letter-spacing: .04em;
+    }
+    [data-theme="duo"] .xp { background: #fff3d6; color: #d97706; }
+    [data-theme="duo"] .h1 { font-size: 26px; }
+
+    /* 2 Night academy */
+    [data-theme="night"] .screen {
+      --bg: #120f0c; --card: #1b1713; --text: #f3eadf; --muted: #a89884; --line: #2a241d;
+      --accent: #c4a574; --accent-ink: #120f0c; --soft: #241e18;
+      --app-font: "Fraunces", "Source Serif 4", serif;
+    }
+    [data-theme="night"] .h1 { font-weight: 500; letter-spacing: -.03em; }
+    [data-theme="night"] .btn { border-radius: 2px; letter-spacing: .16em; text-transform: uppercase; font-size: 11px; }
+    [data-theme="night"] .chip, [data-theme="night"] .cefr b { border-radius: 2px; }
+    [data-theme="night"] .card { border-color: #3a3228; }
+
+    /* 3 Muji */
+    [data-theme="muji"] .screen {
+      --bg: #f6f1ea; --card: #fffdf9; --text: #1a1a1a; --muted: #7a746c; --line: #e6dfd4;
+      --accent: #c45c26; --accent-ink: #fff; --soft: #efe8dc;
+      --app-font: "Instrument Sans", "Noto Sans SC", sans-serif;
+    }
+    [data-theme="muji"] .h1 { font-weight: 600; font-size: 28px; }
+    [data-theme="muji"] .btn { border-radius: 0; }
+    [data-theme="muji"] .chip, [data-theme="muji"] .cefr b, [data-theme="muji"] .card { border-radius: 0; }
+    [data-theme="muji"] .avatar { border-radius: 0; }
+
+    /* 4 Exam studio */
+    [data-theme="exam"] .screen {
+      --bg: #071627; --card: #0d2238; --text: #eaf2ff; --muted: #8aa0b8; --line: #1a3654;
+      --accent: #ff6b4a; --accent-ink: #fff; --soft: #123049;
+      --app-font: "Instrument Sans", "Noto Sans SC", sans-serif;
+    }
+    [data-theme="exam"] .xp { background: rgba(255,107,74,.15); color: #ff8a70; }
+    [data-theme="exam"] .btn { border-radius: 10px; }
+
+    /* 5 Clay */
+    [data-theme="clay"] .screen {
+      --bg: #fff4ea; --card: #fff; --text: #1c120c; --muted: #8a6e60; --line: #1c120c;
+      --accent: #ff7a59; --accent-ink: #1c120c; --soft: #ffe3d4;
+      --app-font: "Fredoka", "Noto Sans SC", sans-serif;
+    }
+    [data-theme="clay"] .card, [data-theme="clay"] .opt, [data-theme="clay"] .btn, [data-theme="clay"] .chip, [data-theme="clay"] .cefr b {
+      border: 2.5px solid #1c120c; box-shadow: 3px 3px 0 #1c120c;
+    }
+    [data-theme="clay"] .btn { box-shadow: 0 4px 0 #1c120c; }
+    [data-theme="clay"] .avatar { border: 2.5px solid #1c120c; }
+  </style>
+</head>
+<body data-theme="duo">
+  <div class="wrap">
+    <div class="kicker">Visual exploration</div>
+    <h1>同一套英语闯关，五种完全不同的气质</h1>
+    <p class="lead">前面两套偏「换个主色」。下面这五种是按业内产品学的：Duolingo 的闯关感、MasterClass 的学院感、无印的克制、应试产品的专业、以及现在独立 App 常用的粘土描边。点上方切换，四个屏幕一起变。</p>
+
+    <div class="picker" id="picker">
+      <button class="on" data-theme="duo">1 青柠闯关</button>
+      <button data-theme="night">2 夜间学院</button>
+      <button data-theme="muji">3 无印学馆</button>
+      <button data-theme="exam">4 应试工作室</button>
+      <button data-theme="clay">5 粘土贴纸</button>
+    </div>
+    <p class="why" id="why">参考 Duolingo：厚按钮、连胜、高饱和草绿。适合游戏化、要让人天天打开。</p>
+
+    <div class="phones">
+      <div class="device"><div class="screen">
+        <div class="notch">HOME</div>
+        <div class="body">
+          <div class="row">
+            <div class="row" style="gap:8px"><div class="avatar">E</div><b>Learner</b></div>
+            <div class="xp">🔥 7 天</div>
+          </div>
+          <div class="h1">今天练什么英语？</div>
+          <div class="sub">先选等级，再选主题</div>
+          <div class="chips cefr"><b>A1</b><b>A2</b><b class="on">B1</b><b>B2</b><b>C1</b></div>
+          <div class="chips"><span class="chip on">四级词汇</span><span class="chip">口语</span><span class="chip">语法</span></div>
+          <div class="card">
+            <textarea>过去完成时的用法</textarea>
+            <button class="btn">开始闯关</button>
+          </div>
+          <div class="item">四级高频词 <small>80%</small></div>
+        </div>
+        <div class="nav"><span class="on">闯关</span><span>我的</span></div>
+      </div></div>
+
+      <div class="device"><div class="screen">
+        <div class="notch">QUIZ</div>
+        <div class="body">
+          <div class="meta"><span>第 2 / 5 题</span><span>答对 1</span></div>
+          <div class="bar"><i></i></div>
+          <div class="stem">The team should ___ the old plan before starting over.</div>
+          <div class="opt">A. produce</div>
+          <div class="opt ok">B. abandon ✓</div>
+          <div class="opt">C. ignore</div>
+          <div class="card">abandon = 放弃。Don't abandon hope.</div>
+        </div>
+        <div class="nav"><span class="on">闯关</span><span>我的</span></div>
+      </div></div>
+
+      <div class="device"><div class="screen">
+        <div class="notch">REPORT</div>
+        <div class="body">
+          <div class="h1">这一局很稳</div>
+          <div class="sub">先看掌握度，再看错因</div>
+          <div class="card flex">
+            <div class="ring"><span>80%</span></div>
+            <div><b>掌握度</b><div class="sub" style="margin:4px 0 0">词汇稳住了，介词还要补。</div></div>
+          </div>
+          <div class="card"><b>最该补</b><div class="sub" style="margin-top:6px">despite / 现在完成时</div></div>
+          <button class="btn">生成海报</button>
+        </div>
+        <div class="nav"><span class="on">闯关</span><span>我的</span></div>
+      </div></div>
+
+      <div class="device"><div class="screen">
+        <div class="notch">ME</div>
+        <div class="body">
+          <div class="center">
+            <div class="avatar" style="width:64px;height:64px;margin:0 auto 8px">E</div>
+            <b>Learner</b>
+            <div class="sub">连续学习 7 天</div>
+          </div>
+          <div class="stat">
+            <div><b>12</b><small>关</small></div>
+            <div><b>41</b><small>对</small></div>
+            <div><b>78%</b><small>%</small></div>
+          </div>
+          <div class="item">错题本</div>
+          <div class="item">知识库</div>
+          <div class="item">四级高频词 <small>80%</small></div>
+        </div>
+        <div class="nav"><span>闯关</span><span class="on">我的</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <script>
+    const why = {
+      duo: "参考 Duolingo：厚按钮、连胜火焰、高饱和草绿。适合游戏化，让人天天想打开。",
+      night: "参考 MasterClass / 高端课程站：深色、衬线、细金线。适合做成「认真学」而不是玩具。",
+      muji: "参考无印良品 / 日式学习用品：留白、直角、焦糖色点缀。适合克制、耐看、不像模板。",
+      exam: "参考 IELTS / 四六级应试产品：海军蓝 + 珊瑚橙。专业、目标明确，适合考试用户。",
+      clay: "参考近几年独立 App 的粘土/贴纸风：粗描边、错位阴影。年轻、好记，适合小程序传播截图。"
+    };
+    const picker = document.getElementById("picker");
+    const whyEl = document.getElementById("why");
+    picker.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      document.body.dataset.theme = btn.dataset.theme;
+      picker.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === btn));
+      whyEl.textContent = why[btn.dataset.theme];
+    });
+  </script>
+</body>
+</html>
